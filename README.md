@@ -1,144 +1,97 @@
-# 🎓 NovaLearn Elite LMS
+# NovaLearn — Learning Management System
 
-**The ultimate, community-driven Learning Management System.**
+NovaLearn is a full-stack learning platform with a Vue 3 frontend and a Node.js/Express + MySQL backend. It combines course delivery, assessments, gamification, certificates and payments in one system for educators and students.
 
-NovaLearn Elite LMS is a full-stack educational platform designed to deliver modern, interactive, and scalable online learning experiences. It combines rich curriculum delivery, real-time analytics, gamification, and monetization into a single enterprise-grade system.
+## Features
 
----
+- **Courses & curriculum** — structured lessons with rich-text content, downloadable PDFs and video lectures
+- **Video progress tracking** — watch percentage is tracked and lessons auto-complete at a viewing threshold
+- **Assessments & quizzes** — MCQ/mock-exam engine with attempt tracking and automatic pass/fail evaluation
+- **Gamification** — XP rewards (assessments, curriculum reads) and a global leaderboard
+- **Payments & premium content** — Razorpay and Stripe integrations for subscriptions and premium gating (notes, solved papers)
+- **Certificates** — PDF certificates generated with PDFKit on course completion
+- **Accounts & roles** — JWT authentication, password recovery, and role-based access (Admin / Student), with an admin-approval flow for new registrations
+- **Admin tools** — content upload and course management pages
 
-## ✨ Key Features
+## Tech Stack
 
-### 📚 Interactive Curriculum Matrix
+**Frontend** (`frontend/`)
 
-* Rich-text lessons with structured formatting
-* Downloadable PDFs and streaming video lectures (MP4)
-* Seamless content navigation
+- Vue 3 (Composition API) + Vite
+- Vue Router
+- Tailwind CSS 4
+- PrimeVue components
+- Axios
 
-### 🎥 Video Progress Tracking
+**Backend** (`backend/`)
 
-* Tracks student watch percentage in real-time
-* Auto-completes lessons at 90% viewing threshold
+- Node.js + Express 5
+- MySQL (`mysql2`)
+- JWT (`jsonwebtoken`) + `bcrypt` for auth
+- `multer` for file uploads, `pdfkit` for certificates
+- Razorpay + Stripe for payments
 
-### 📝 Assessment & MCQ Engine
+## Project Structure
 
-* Create dynamic mock exams
-* Track attempts and scores
-* Automatic pass/fail evaluation
-* XP-based reward system
+```
+novalearn/
+├── frontend/
+│   ├── src/
+│   │   ├── pages/       # Home, Login, Register, CourseDetails,
+│   │   │                # Quiz, Pricing, Profile, Upload, …
+│   │   ├── router/      # Vue Router routes
+│   │   └── services/    # API client (api.js)
+│   └── vite.config.js
+└── backend/
+    ├── config/          # Database configuration
+    ├── middleware/      # Auth + admin middleware
+    ├── migrate.js       # Database migration helper
+    └── server.js        # API server entry point
+```
 
-### 🏆 Gamification & Leaderboard
+## Getting Started
 
-* Global rankings based on:
+Prerequisites: Node.js 18+, MySQL Server (or XAMPP), Git.
 
-  * Assessments → 100 XP
-  * Curriculum reads → 50 XP
-* Competitive learning environment
-
-### 💳 Nova Pro Elite (Monetization)
-
-* Stripe integration for subscriptions
-* Premium content gating (notes, solved papers, etc.)
-
-### 📜 Automated Certification
-
-* Dynamic PDF certificates generated using PDFKit
-* Instant issuance on course completion
-
-### 💬 Community Forums
-
-* Course-specific discussion boards
-* Peer-to-peer learning & faculty interaction
-
-### 🛡️ Identity Vault & RBAC
-
-* Secure JWT authentication
-* Password recovery system
-* Role-Based Access Control (Admin / Student)
-
----
-
-## 🛠️ Technology Stack
-
-### Frontend
-
-* Vue 3 (Composition API)
-* Vite
-* Vue Router
-* Tailwind CSS v4
-* Axios
-
-### Backend
-
-* Node.js
-* Express.js
-* MySQL
-* JSON Web Tokens (JWT)
-* Bcrypt
-* Multer
-* PDFKit
-* Stripe API
-
----
-
-## 🚀 Local Development Setup
-
-### 1. Prerequisites
-
-Make sure you have installed:
-
-* Node.js (v16 or higher)
-* XAMPP or MySQL Server
-* Git
-
----
-
-### 2. Clone Repository
+### 1. Clone
 
 ```bash
-git clone https://github.com/YourUsername/novalearn.git
+git clone https://github.com/DigiSuru/novalearn.git
 cd novalearn
 ```
 
----
+### 2. Database
 
-### 3. Database Setup
+Create a MySQL database (for example `student_platform`) and run the migration helper in `backend/migrate.js` as needed for your setup.
 
-* Start Apache & MySQL in XAMPP
-* Open: `http://localhost/phpmyadmin`
-* Create database: `student_platform`
-* Import `init.sql`
-
----
-
-### 4. Backend Setup
+### 3. Backend
 
 ```bash
 cd backend
 npm install
 ```
 
-Create `.env` file:
+Create a `backend/.env` file with your own values (never commit real secrets):
 
 ```env
 PORT=5000
 DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=
+DB_USER=your_db_user
+DB_PASSWORD=your_db_password
 DB_NAME=student_platform
-JWT_SECRET=your_super_secret_jwt_key
-ADMIN_SECRET=supersecret123
-STRIPE_SECRET_KEY=sk_test_your_stripe_key
+JWT_SECRET=your_jwt_secret
+ADMIN_SECRET=your_admin_secret
+STRIPE_SECRET_KEY=your_stripe_secret_key
 ```
 
-Run backend:
+Then start the API:
 
 ```bash
-npm run dev
+npm run dev     # development (nodemon)
+npm start       # production
 ```
 
----
-
-### 5. Frontend Setup
+### 4. Frontend
 
 ```bash
 cd frontend
@@ -146,148 +99,17 @@ npm install
 npm run dev
 ```
 
-Open:
+Open http://localhost:5173. The API base URL is configured in `frontend/src/services/api.js`.
 
-```
-http://localhost:5173
-```
+## Admin Setup
 
----
+With `ADMIN_SECRET` set in `backend/.env`, visit `/admin-setup` on the frontend and register using that secret to create the master admin account.
 
-## 🔐 Master Admin Setup
+## Deployment Notes
 
-To access admin features:
+- **Backend:** deploy the `backend/` directory to a Node host (e.g. Render), start command `node server.js`, and set all environment variables on the host.
+- **Frontend:** deploy the `frontend/` directory to a static host (e.g. Vercel/Netlify), build with `npm run build`, publish `dist/`, and add a SPA rewrite (`/* → /index.html`). Point `frontend/src/services/api.js` at the deployed API URL.
 
-1. Ensure `.env` has:
+## License
 
-```env
-ADMIN_SECRET=supersecret123
-```
-
-2. Visit:
-
-```
-http://localhost:5173/admin-setup
-```
-
-3. Register using the secret key
-
-4. Login to access:
-
-* CMS
-* Content Matrix
-* Admin Dashboard
-
----
-
-## 🌍 Production Deployment
-
-### 🗄 Database
-
-* Use: Aiven / PlanetScale
-* Import `init.sql`
-* Get DB credentials
-
----
-
-### ⚙ Backend Deployment
-
-* Platforms: Render / Heroku
-* Root Directory: `backend`
-
-**Commands:**
-
-```
-Build: npm install
-Start: node server.js
-```
-
-Add Environment Variables:
-
-* Replace local DB with cloud credentials
-* Set:
-
-```env
-DB_SSL=true
-```
-
----
-
-### 🌐 Frontend Deployment
-
-* Platforms: Vercel / Netlify / Render
-* Root Directory: `frontend`
-
-**Commands:**
-
-```
-Build: npm install && npm run build
-Publish: dist
-```
-
-⚠️ Important:
-
-* Add rewrite rule:
-
-```
-/* → /index.html
-```
-
-* Update API base URL in:
-
-```
-frontend/src/services/api.js
-```
-
----
-
-## 📁 Project Structure
-
-```
-novalearn/
-│
-├── backend/
-│   ├── routes/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── config/
-│   └── server.js
-│
-├── frontend/
-│   ├── src/
-│   ├── components/
-│   ├── views/
-│   └── services/
-│
-└── init.sql
-```
-
----
-
-## 📌 Future Enhancements
-
-* Live classes (WebRTC / Zoom integration)
-* AI-based learning recommendations
-* Mobile app (Flutter / React Native)
-* Multi-language support
-
----
-
-## 📄 License
-
-This project is proprietary and intended for educational deployment.
-All rights reserved.
-
----
-
-## 🤝 Contributing
-
-Currently private. For collaboration or licensing inquiries, contact the author.
-
----
-
-## 💡 Author Note
-
-NovaLearn Elite LMS is built to empower educators, institutions, and developers to create scalable, modern learning ecosystems.
-
----
+Proprietary — built for educational deployment. All rights reserved.
